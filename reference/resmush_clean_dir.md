@@ -64,7 +64,7 @@ file.exists(tmp_png)
 
 # Run with the default suffix. This should not remove the file.
 resmush_clean_dir(tempdir())
-#> ℹ No files with suffix "_resmush" were found in /tmp/RtmpsOcUBC.
+#> ℹ No files with suffix "_resmush" were found in /tmp/Rtmpm4Oj5t.
 
 file.exists(tmp_png)
 #> [1] TRUE
@@ -72,7 +72,7 @@ file.exists(tmp_png)
 # Use the matching suffix to remove the file.
 resmush_clean_dir(tempdir(), suffix = suffix)
 #> ℹ Removing 1 file:
-#> → /tmp/RtmpsOcUBC/example_would_be_removed.png
+#> → /tmp/Rtmpm4Oj5t/example_would_be_removed.png
 
 file.exists(tmp_png)
 #> [1] FALSE
