@@ -179,7 +179,7 @@ smush_from_url <- function(url, qlty, exif_preserve = TRUE, n_rep = 3) {
     referer = "https://dieghernan.github.io/resmush/"
   )
 
-  for (i in seq(1, n_rep)) {
+  for (i in seq_len(n_rep)) {
     api_get <- resmush_req_perform(the_req)
     res_get <- resmush_resp_body_json(api_get)
     if (!"error" %in% names(res_get)) {
