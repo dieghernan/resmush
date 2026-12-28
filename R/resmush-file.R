@@ -35,8 +35,9 @@
 #'   external service.
 #'
 #' @family optimize
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf httr2::is_online()
 #'
 #' \donttest{

@@ -20,8 +20,9 @@
 #'   files that this function removes.
 #'
 #' @family helpers
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' # Create a temporary file with a suffix to remove.
