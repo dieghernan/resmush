@@ -1,9 +1,5 @@
 url: https://dieghernan.github.io/resmush
 
-figures:
-  dpi: 300
-  fig.retina: 2
-
 development:
   mode: auto
 
@@ -24,9 +20,9 @@ template:
       creator: "@dhernangomez"
       card: summary_large_image
 
-authors:
-  Diego Hernangómez:
-    href: https://dieghernan.github.io/
+figures:
+  dpi: 300
+  fig.retina: 2
 
 home:
   title: resmush | Optimize and compress image files with reSmush.it
@@ -35,6 +31,10 @@ home:
     reSmush.it API. Process individual files or entire directories. The API is
     free for personal use, accepts files smaller than 5 MB and supports PNG,
     JPEG, GIF, BMP and TIFF files.
+
+authors:
+  Diego Hernangómez:
+    href: https://dieghernan.github.io/
 
 reference:
 - title: Optimize image files
