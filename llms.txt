@@ -36,7 +36,7 @@ Install **resmush** from
 install.packages("resmush")
 ```
 
-## Examples
+## Usage
 
 Optimize and download an online JPEG image with
 [`resmush_url()`](https://dieghernan.github.io/resmush/reference/resmush_url.md):
@@ -175,6 +175,14 @@ minimal setup, including support for online image files and formats such
 as GIF, BMP and TIFF. Packages such as **tinyimg** may be a better fit
 for fully local workflows focused on PNG and JPEG optimization and
 fine-grained control over compression settings.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/resmush/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/resmush/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
