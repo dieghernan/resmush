@@ -173,7 +173,7 @@
     "SystemRequirements": null
   },
   "keywords": ["api", "cran", "image-compression", "image-optimization", "r", "r-package", "resmushit", "rstats"],
-  "fileSize": "696.956KB",
+  "fileSize": "697.174KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
