@@ -47,14 +47,14 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- r
-- compress-images
-- optimize-images
-- resmushit
 - api
-- r-package
 - cran
-- cran-r
+- image-compression
+- image-optimization
+- r
+- r-package
+- resmushit
+- rstats
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'
