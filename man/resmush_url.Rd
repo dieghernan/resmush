@@ -25,15 +25,15 @@ By default, files are created in \code{\link[base:tempdir]{base::tempdir()}} wit
 length as \code{url}.}
 
 \item{overwrite}{Logical. Should existing files in \code{outfile} be overwritten?
-If \code{FALSE}, existing paths are made unique with a numeric suffix, such as
-\code{example_01.png}.}
+If \code{FALSE}, the function tries a numeric suffix such as \code{example_01.png}.
+See Details for the limit.}
 
 \item{progress}{Logical. Should a progress bar be displayed?}
 
 \item{report}{Logical. Should a summary report be displayed in the console?}
 
 \item{qlty}{An integer between \code{0} and \code{100} indicating the JPEG quality
-level. For best results, use values above \code{90}. This argument only
+level. To preserve image detail, use values above \code{90}. This argument only
 affects JPEG files.}
 
 \item{exif_preserve}{Logical. Should
@@ -45,8 +45,10 @@ An invisibly returned \link[base:data.frame]{data frame} with one row per result
 and columns containing source and destination paths, formatted file sizes,
 file sizes in bytes, compression ratios and status notes. Returns
 \code{\link[base:NULL]{NULL}} if no result is available. Successful API calls also
-write the optimized files to disk. If
-\code{report = TRUE}, a summary is displayed in the console.
+write the optimized files to disk. If the preliminary \code{HEAD} request for
+an optimized file returns an HTTP error, the function reports the failure
+and omits that input from the result. If \code{report = TRUE}, the function
+displays a summary in the console.
 }
 \description{
 Optimize and download one or more online image files with the
@@ -54,8 +56,9 @@ Optimize and download one or more online image files with the
 and accepts files smaller than 5 MB.
 }
 \details{
-If \code{outfile} contains duplicate paths, \code{resmush_url()} makes them unique
-with suffixes such as \verb{_01} and \verb{_02} unless \code{overwrite = TRUE}.
+If \code{overwrite = FALSE} and an output path already exists, the function
+tries suffixes from \verb{_01} through \verb{_200} before the file extension. If
+all 200 paths exist, it reuses the \verb{_200} path and may overwrite that file.
 }
 \examples{
 \dontshow{if (httr2::is_online()) withAutoprint(\{ # examplesIf}

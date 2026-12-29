@@ -12,11 +12,12 @@
 #'   `example_resmush.png`. Values `""`, `NA` and `NULL` are equivalent to
 #'   `overwrite = TRUE`.
 #' @param overwrite Logical. Should the input files be overwritten? If `TRUE`,
-#'   `suffix` is ignored.
+#'   `suffix` is ignored. If `FALSE`, an existing file at the suffixed path
+#'   can still be replaced.
 #' @param progress Logical. Should a progress bar be displayed?
 #' @param report Logical. Should a summary report be displayed in the console?
 #' @param qlty An integer between `0` and `100` indicating the JPEG quality
-#'   level. For best results, use values above `90`. This argument only
+#'   level. To preserve image detail, use values above `90`. This argument only
 #'   affects JPEG files.
 #' @param exif_preserve Logical. Should
 #'   [EXIF](https://en.wikipedia.org/wiki/Exif) metadata be preserved? The
@@ -27,8 +28,10 @@
 #' and columns containing source and destination paths, formatted file sizes,
 #' file sizes in bytes, compression ratios and status notes. Returns
 #' [`NULL`][base::NULL] if no result is available. Successful API calls also
-#' write the optimized files to disk. If
-#' `report = TRUE`, a summary is displayed in the console.
+#' write the optimized files to disk. If the preliminary `HEAD` request for
+#' an optimized file returns an HTTP error, the function reports the failure
+#' and omits that input from the result. If `report = TRUE`, the function
+#' displays a summary in the console.
 #'
 #' @seealso [resmush_clean_dir()] removes output files created by previous runs.
 #'   The [reSmush.it API documentation](https://resmush.it/api/) describes the
@@ -105,7 +108,17 @@ resmush_file <- function(
   invisible(res_df)
 }
 
-# Handle one local image file at a time.
+#' Optimize one local image file
+#'
+#' Uploads the image and saves the optimized file at the output path.
+#'
+#' @param file A local image path.
+#' @inheritParams resmush_file
+#'
+#' @returns A one-row [data frame][base::data.frame] returned invisibly, or
+#'   [`NULL`][base::NULL] if the preliminary download check fails.
+#'
+#' @noRd
 resmush_file_single <- function(
   file,
   suffix = "_resmush",
@@ -171,7 +184,17 @@ resmush_file_single <- function(
   invisible(res)
 }
 
-# Send a local image file to the API.
+#' Upload a local image to the reSmush.it API
+#'
+#' Sends the file in a multipart request and parses the JSON response.
+#'
+#' @param path A local image path.
+#' @param qlty The JPEG quality level.
+#' @param exif_preserve Logical. Should the API preserve EXIF metadata?
+#'
+#' @returns A [list][base::list] containing the parsed API response.
+#'
+#' @noRd
 smush_from_local <- function(path, qlty, exif_preserve = TRUE) {
   # Normalize `exif_preserve` to a scalar logical.
   exif_preserve <- isTRUE(exif_preserve)

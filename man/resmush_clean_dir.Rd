@@ -22,9 +22,10 @@ An invisibly returned \code{\link[base:NULL]{NULL}}. Messages list the files sel
 for removal.
 }
 \description{
-\strong{Use with caution.} Remove files that match \code{suffix} from one or more
-directories. This function cleans output files created by
-\code{\link[=resmush_file]{resmush_file()}} or \code{\link[=resmush_dir]{resmush_dir()}}.
+\strong{Use with caution.} This function removes files whose names match
+\code{suffix} followed by a period anywhere in the name, even if
+\CRANpkg{resmush} did not create them. For example, the default pattern
+matches both \code{example_resmush.png} and \code{notes_resmush.txt.bak}.
 }
 \examples{
 \donttest{

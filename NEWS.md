@@ -1,3 +1,7 @@
+# resmush (development version)
+
+- `resmush_dir()`, `resmush_file()` and `resmush_url()` now label the number of results in the summary and identify the source image when a download fails.
+
 # resmush 1.0.3
 
 - `resmush_file()` and `resmush_url()` now use stable, consistently punctuated API status notes and improve reports for single inputs and unknown file sizes.

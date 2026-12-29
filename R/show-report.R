@@ -1,3 +1,14 @@
+#' Display an optimization summary
+#'
+#' Reports size savings and failed optimizations in the console. Skips the
+#' report when no results are available.
+#'
+#' @param res_df A result data frame or `NULL`.
+#' @param summary_type Either `"file"` for local paths or `"url"` for URLs.
+#'
+#' @returns [`NULL`][base::NULL] invisibly.
+#'
+#' @noRd
 show_report <- function(res_df, summary_type = "file") {
   if (is.null(res_df)) {
     return(invisible(NULL))
@@ -23,7 +34,7 @@ show_report <- function(res_df, summary_type = "file") {
   cli::cli_rule(left = "{.pkg resmush} summary")
   cli::cli_end(heading)
   cli::cli_alert_info(paste0(
-    "Input: {.val {nrow(res_df)}} ",
+    "Results: {.val {nrow(res_df)}} ",
     name_cli,
     ", {total_size}."
   ))

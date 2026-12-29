@@ -6,8 +6,9 @@
 #' and accepts files smaller than 5 MB.
 #'
 #' @details
-#' If `outfile` contains duplicate paths, `resmush_url()` makes them unique
-#' with suffixes such as `_01` and `_02` unless `overwrite = TRUE`.
+#' If `overwrite = FALSE` and an output path already exists, the function
+#' tries suffixes from `_01` through `_200` before the file extension. If
+#' all 200 paths exist, it reuses the `_200` path and may overwrite that file.
 #'
 #' @param url A character vector of URLs pointing to hosted image files. The API
 #'   can optimize PNG, JPEG, GIF, BMP and TIFF files.
@@ -16,8 +17,8 @@
 #'   [base::basename()] as each file in `url`. `outfile` must have the same
 #'   length as `url`.
 #' @param overwrite Logical. Should existing files in `outfile` be overwritten?
-#'   If `FALSE`, existing paths are made unique with a numeric suffix, such as
-#'   `example_01.png`.
+#'   If `FALSE`, the function tries a numeric suffix such as `example_01.png`.
+#'   See Details for the limit.
 #' @inheritParams resmush_file
 #'
 #' @inherit resmush_file return
@@ -99,7 +100,18 @@ resmush_url <- function(
   invisible(res_df)
 }
 
-# Handle one online image file at a time.
+#' Optimize one online image
+#'
+#' Creates the output directory if needed and downloads the optimized image.
+#'
+#' @param url An image URL.
+#' @param outfile A destination path.
+#' @inheritParams resmush_url
+#'
+#' @returns A one-row [data frame][base::data.frame] returned invisibly, or
+#'   [`NULL`][base::NULL] if the preliminary download check fails.
+#'
+#' @noRd
 resmush_url_single <- function(
   url,
   outfile = file.path(tempdir(), basename(url)),
@@ -165,7 +177,18 @@ resmush_url_single <- function(
   invisible(res)
 }
 
-# Retry the URL API call for hosts that need more than one attempt.
+#' Submit an image URL to the reSmush.it API
+#'
+#' Retries the request when the parsed response contains an `error` field.
+#'
+#' @param url An image URL.
+#' @param qlty The JPEG quality level.
+#' @param exif_preserve Logical. Should the API preserve EXIF metadata?
+#' @param n_rep The maximum number of attempts, including the first request.
+#'
+#' @returns A [list][base::list] containing the last parsed API response.
+#'
+#' @noRd
 smush_from_url <- function(url, qlty, exif_preserve = TRUE, n_rep = 3) {
   # Normalize `exif_preserve` to a scalar logical.
   exif_preserve <- isTRUE(exif_preserve)

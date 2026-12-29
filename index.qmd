@@ -38,10 +38,10 @@ allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.rep
 
 <!-- badges: end -->
 
-**resmush** is an **R** package for optimizing local and online image files,
-individually or in entire directories, with the
-[**reSmush.it** API](https://resmush.it/api/). The API is free for personal use
-and does not require an API key. **reSmush.it** is also available through
+**resmush** is an **R** package for optimizing local files, entire local
+directories or images from URLs with the [**reSmush.it**
+API](https://resmush.it/api/). The API is free for personal use and does
+not require an API key. **reSmush.it** is also available through
 [**WordPress**](https://wordpress.org/plugins/resmushit-image-optimizer/) and [other
 tools](https://resmush.it/tools/).
 
@@ -67,8 +67,7 @@ The **reSmush.it** API provides:
 ```
 
 This package is stable and maintained on a best-effort basis. Maintenance
-currently prioritizes **CRAN** compatibility, bug fixes and regressions over new
-features.
+focuses on **CRAN** compatibility, fixing bugs and preventing regressions.
 
 ```{=html}
 </div>
@@ -148,8 +147,8 @@ width="100%"}](https://dieghernan.github.io/resmush/reference/figures/jpg_exampl
 enlarge.</figcaption>
 :::
 
-Use the `qlty` argument to adjust the JPEG quality level. For best results, use
-values above `90`.
+Use the `qlty` argument to adjust the JPEG quality level. To preserve
+image detail, use values above `90`.
 
 ```{r}
 #| label: jpgcompresslow
@@ -216,7 +215,7 @@ Several other **R** packages provide image optimization tools:
 | **tinieR** | No | No | Yes | Yes | 500 compressions per month (free tier) |
 | **tinyimg** | Yes | Yes (**Rust** toolchain) | No | No | None |
 | **optout** | No | Yes | No | No | None |
-| **resmush** | Yes | No | Yes | No | Personal use only. Files smaller than 5 MB. |
+| **resmush** | Yes | No | Yes | No | Free for personal use. Files smaller than 5 MB. |
 
 ```{r}
 #| echo: false

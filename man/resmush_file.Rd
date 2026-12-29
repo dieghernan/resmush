@@ -25,14 +25,15 @@ The default is \code{"_resmush"}. Therefore, \code{example.png} becomes
 \code{overwrite = TRUE}.}
 
 \item{overwrite}{Logical. Should the input files be overwritten? If \code{TRUE},
-\code{suffix} is ignored.}
+\code{suffix} is ignored. If \code{FALSE}, an existing file at the suffixed path
+can still be replaced.}
 
 \item{progress}{Logical. Should a progress bar be displayed?}
 
 \item{report}{Logical. Should a summary report be displayed in the console?}
 
 \item{qlty}{An integer between \code{0} and \code{100} indicating the JPEG quality
-level. For best results, use values above \code{90}. This argument only
+level. To preserve image detail, use values above \code{90}. This argument only
 affects JPEG files.}
 
 \item{exif_preserve}{Logical. Should
@@ -44,8 +45,10 @@ An invisibly returned \link[base:data.frame]{data frame} with one row per result
 and columns containing source and destination paths, formatted file sizes,
 file sizes in bytes, compression ratios and status notes. Returns
 \code{\link[base:NULL]{NULL}} if no result is available. Successful API calls also
-write the optimized files to disk. If
-\code{report = TRUE}, a summary is displayed in the console.
+write the optimized files to disk. If the preliminary \code{HEAD} request for
+an optimized file returns an HTTP error, the function reports the failure
+and omits that input from the result. If \code{report = TRUE}, the function
+displays a summary in the console.
 }
 \description{
 Optimize one or more local image files with the

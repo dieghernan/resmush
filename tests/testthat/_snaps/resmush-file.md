@@ -20,7 +20,7 @@
       dm <- resmush_file(test_png, suffix = "_resmush", overwrite = TRUE, progress = FALSE)
     Message
       == resmush summary =============================================================
-      i Input: 1 file, 239.9 Kb total.
+      i Results: 1 file, 239.9 Kb total.
       v Optimized 1 file: size is now 1 Kb (was 239.9 Kb). Saved 238.9 Kb (99.58%).
       Saved result in directory
       '<tempdir>/resmush-file-<id>/overr_file'.
@@ -30,5 +30,5 @@
     Code
       dm <- resmush_file(test_png, progress = FALSE)
     Message
-      x Cannot download the optimized file '<tempdir>/resmush-dir-<id>/example.png'. HTTP status: 404 (Not Found).
+      x Cannot download the optimized image for '<tempdir>/resmush-dir-<id>/example.png'. HTTP status: 404 (Not Found).
 

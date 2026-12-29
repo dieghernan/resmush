@@ -17,5 +17,5 @@ For more advice on how to write a great issue, see
 Brief description of the problem
 
 ```r
-# insert reprex here
+# Insert your reprex here.
 ```

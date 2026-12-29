@@ -9,32 +9,77 @@ resmush_is_online <- function() {
   httr2::is_online()
 }
 
+#' Perform an HTTP request
+#'
+#' Writes the response body to disk when a destination path is supplied.
+#'
+#' @param req An HTTP [request][httr2::request].
+#' @param path A destination path or `NULL` to keep the body in memory.
+#'
+#' @returns An HTTP [response][httr2::response].
+#'
+#' @noRd
 resmush_req_perform <- function(req, path = NULL) {
   httr2::req_perform(req, path = path)
 }
 
+#' Parse a JSON response body
+#'
+#' Decodes the API response with [httr2::resp_body_json()].
+#'
+#' @param resp An HTTP [response][httr2::response].
+#'
+#' @returns The \R object decoded from the JSON body.
+#'
+#' @noRd
 resmush_resp_body_json <- function(resp) {
   httr2::resp_body_json(resp)
 }
 
+#' Check for an HTTP error
+#'
+#' Checks the response status with [httr2::resp_is_error()].
+#'
+#' @inheritParams resmush_resp_body_json
+#'
+#' @returns A [logical][base::logical] value indicating an HTTP error.
+#'
+#' @noRd
 resmush_resp_is_error <- function(resp) {
   httr2::resp_is_error(resp)
 }
 
+#' Extract the HTTP status code
+#'
+#' Reads the numeric status code from an HTTP response.
+#'
+#' @inheritParams resmush_resp_body_json
+#'
+#' @returns An [integer][base::integer] status code.
+#'
+#' @noRd
 resmush_resp_status <- function(resp) {
   httr2::resp_status(resp)
 }
 
+#' Describe the HTTP status code
+#'
+#' Looks up the status description for an HTTP response.
+#'
+#' @inheritParams resmush_resp_body_json
+#'
+#' @returns A [character][base::character] string describing the status.
+#'
+#' @noRd
 resmush_resp_status_desc <- function(resp) {
   httr2::resp_status_desc(resp)
 }
 
-#' Format an integer as an `object_size` object
+#' Format a byte count using automatically selected units
 #'
-#' Assigns the `object_size` class to an integer and formats it using
-#' automatically selected units.
+#' Converts the byte count to an integer and formats it as an `object_size`.
 #'
-#' @param x An integer.
+#' @param x A file size in bytes.
 #'
 #' @returns A formatted [character][base::character] string.
 #'
@@ -47,9 +92,9 @@ make_pretty_size <- function(x) {
   pretty_size
 }
 
-#' Create an empty result table
+#' Initialize a one-row result table
 #'
-#' Creates a one-row result table initialized with missing values.
+#' Stores the source path or URL in `src_img` and sets all other fields to `NA`.
 #'
 #' @param src Input image path or URL.
 #'
@@ -69,7 +114,16 @@ new_resmush_result <- function(src) {
   )
 }
 
-# Ensure that a status note is a complete sentence.
+#' Format status notes
+#'
+#' Trims whitespace and adds a period to each nonempty note that does not
+#' end in a period, question mark or exclamation point.
+#'
+#' @param x A character vector of status notes.
+#'
+#' @returns A [character][base::character] vector of formatted notes.
+#'
+#' @noRd
 format_resmush_note <- function(x) {
   x <- trimws(x)
   needs_period <- !is.na(x) & nzchar(x) & !grepl("[.!?]$", x)
@@ -77,7 +131,17 @@ format_resmush_note <- function(x) {
   x
 }
 
-# Convert API error responses to stable package-owned messages.
+#' Format an API error note
+#'
+#' Combines the error code with a standard message for known errors or a
+#' generic message for other errors.
+#'
+#' @param error The API error code.
+#' @param error_long The error description returned by the API.
+#'
+#' @returns A [character][base::character] string containing the error note.
+#'
+#' @noRd
 format_api_note <- function(error, error_long) {
   error_long <- trimws(error_long)
 
@@ -133,10 +197,11 @@ add_size_summary <- function(res, src_size, dest_size) {
 
 #' Process inputs with optional progress reporting
 #'
-#' Applies a worker function to each input and combines non-`NULL` results.
+#' Calls `worker` with each input's index and combines the non-`NULL` results.
 #'
 #' @param inputs A character vector of image paths or URLs.
-#' @param worker A function called once for each input.
+#' @param worker A function that takes an index and returns a data frame or
+#'   `NULL`.
 #' @param progress Logical. Should a progress bar be displayed?
 #' @param progress_label A label displayed after the progress counter.
 #'
@@ -227,12 +292,12 @@ download_optimized_file <- function(url, outfile, src, source_type) {
 
     if (source_type == "file") {
       cli::cli_alert_danger(paste0(
-        "Cannot download the optimized file {.path {src}}. HTTP status: ",
+        "Cannot download the optimized image for {.path {src}}. HTTP status: ",
         "{.val {err_code}} ({.emph {err}})."
       ))
     } else {
       cli::cli_alert_danger(paste0(
-        "Cannot download the optimized image {.url {src}}. HTTP status: ",
+        "Cannot download the optimized image for {.url {src}}. HTTP status: ",
         "{.val {err_code}} ({.emph {err}})."
       ))
     }
@@ -268,9 +333,10 @@ add_suffix <- function(x, suffix = "_resmush", overwrite = FALSE) {
   newname
 }
 
-#' Create a unique file path to avoid overwriting
+#' Look for an unused output path
 #'
-#' Adds an incrementing numeric suffix when a path already exists.
+#' If `overwrite = FALSE` and the path exists, tries suffixes from `_01` to
+#' `_200`. Returns the last candidate even if all 200 paths exist.
 #'
 #' @param x A file path.
 #' @param overwrite Logical. Should an existing file be overwritten?

@@ -22,8 +22,8 @@ allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.rep
 
 <!-- badges: end -->
 
-**resmush** is an **R** package for optimizing local and online image
-files, individually or in entire directories, with the [**reSmush.it**
+**resmush** is an **R** package for optimizing local files, entire local
+directories or images from URLs with the [**reSmush.it**
 API](https://resmush.it/api/). The API is free for personal use and does
 not require an API key. **reSmush.it** is also available through
 [**WordPress**](https://wordpress.org/plugins/resmushit-image-optimizer/)
@@ -45,8 +45,8 @@ The **reSmush.it** API provides:
 > [!NOTE]
 >
 > This package is stable and maintained on a best-effort basis.
-> Maintenance currently prioritizes **CRAN** compatibility, bug fixes
-> and regressions over new features.
+> Maintenance focuses on **CRAN** compatibility, fixing bugs and
+> preventing regressions.
 
 ## Installation
 
@@ -105,7 +105,7 @@ resmush_url(
   overwrite = TRUE
 )
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 178.7 Kb total.
+#> ℹ Results: 1 URL, 178.7 Kb total.
 #> ✔ Optimized 1 URL: size is now 45 Kb (was 178.7 Kb). Saved 133.7 Kb (74.82%).
 #> Saved result in directory 'man/figures'.
 ```
@@ -130,8 +130,8 @@ Figure 1: Original image <em>(a)</em> (178.7 KB) and optimized image
 
 </div>
 
-Use the `qlty` argument to adjust the JPEG quality level. For best
-results, use values above `90`.
+Use the `qlty` argument to adjust the JPEG quality level. To preserve
+image detail, use values above `90`.
 
 ``` r
 # Use a low JPEG quality level.
@@ -142,7 +142,7 @@ resmush_url(
   qlty = 3
 )
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 178.7 Kb total.
+#> ℹ Results: 1 URL, 178.7 Kb total.
 #> ✔ Optimized 1 URL: size is now 2.2 Kb (was 178.7 Kb). Saved 176.4 Kb (98.74%).
 #> Saved result in directory 'man/figures'.
 ```
@@ -210,7 +210,7 @@ Several other **R** packages provide image optimization tools:
 | **tinieR** | No | No | Yes | Yes | 500 compressions per month (free tier) |
 | **tinyimg** | Yes | Yes (**Rust** toolchain) | No | No | None |
 | **optout** | No | Yes | No | No | None |
-| **resmush** | Yes | No | Yes | No | Personal use only. Files smaller than 5 MB. |
+| **resmush** | Yes | No | Yes | No | Free for personal use. Files smaller than 5 MB. |
 
 <p class="caption">
 
@@ -263,7 +263,7 @@ A **BibTeX** entry for **LaTeX** users:
       doi = {10.32614/CRAN.package.resmush},
       author = {Diego Hernangómez},
       year = {2026},
-      version = {1.0.3},
+      version = {1.0.3.9000},
       url = {https://dieghernan.github.io/resmush/},
       abstract = {Optimize and compress local and online image files with the reSmush.it API <https://resmush.it/api/>. Process individual files or entire directories. The API is free for personal use, accepts files smaller than 5 MB and supports PNG, JPEG, GIF, BMP and TIFF files.},
     }

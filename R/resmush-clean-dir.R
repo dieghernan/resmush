@@ -1,9 +1,10 @@
 #' Remove output files from directories
 #'
 #' @description
-#' **Use with caution.** Remove files that match `suffix` from one or more
-#' directories. This function cleans output files created by
-#' [resmush_file()] or [resmush_dir()].
+#' **Use with caution.** This function removes files whose names match
+#' `suffix` followed by a period anywhere in the name, even if
+#' \CRANpkg{resmush} did not create them. For example, the default pattern
+#' matches both `example_resmush.png` and `notes_resmush.txt.bak`.
 #'
 #' @param dir A character vector of directory paths. See the `path` argument of
 #'   [base::list.files()].
