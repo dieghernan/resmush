@@ -1,7 +1,7 @@
 # resmush
 
-**resmush** is an **R** package for optimizing local and online image
-files, individually or in entire directories, with the [**reSmush.it**
+**resmush** is an **R** package for optimizing local files, entire local
+directories or images from URLs with the [**reSmush.it**
 API](https://resmush.it/api/). The API is free for personal use and does
 not require an API key. **reSmush.it** is also available through
 [**WordPress**](https://wordpress.org/plugins/resmushit-image-optimizer/)
@@ -23,8 +23,8 @@ The **reSmush.it** API provides:
 Note
 
 This package is stable and maintained on a best-effort basis.
-Maintenance currently prioritizes **CRAN** compatibility, bug fixes and
-regressions over new features.
+Maintenance focuses on **CRAN** compatibility, fixing bugs and
+preventing regressions.
 
 ## Installation
 
@@ -55,7 +55,7 @@ install.packages(
 )
 ```
 
-## Examples
+## Usage
 
 Optimize and download an online JPEG image with
 [`resmush_url()`](https://dieghernan.github.io/resmush/dev/reference/resmush_url.md):
@@ -72,24 +72,27 @@ resmush_url(
   overwrite = TRUE
 )
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 178.7 Kb total.
+#> ℹ Results: 1 URL, 178.7 Kb total.
 #> ✔ Optimized 1 URL: size is now 45 Kb (was 178.7 Kb). Saved 133.7 Kb (74.82%).
 #> Saved result in directory 'man/figures'.
 ```
 
-[![Original uncompressed JPEG
-image](https://dieghernan.github.io/resmush/img/jpg_example_original.jpg)](https://dieghernan.github.io/resmush/img/jpg_example_original.jpg)
+[![Photograph of a river bordered by reeds and trees, with clouds
+reflected in the water. Fine detail is visible in the vegetation and
+clouds.](https://dieghernan.github.io/resmush/img/jpg_example_original.jpg)](https://dieghernan.github.io/resmush/img/jpg_example_original.jpg)
 (a)
 
-[![Optimized JPEG
-image](./reference/figures/jpg_example_compress.jpg)](https://dieghernan.github.io/resmush/reference/figures/jpg_example_compress.jpg)
+[![Optimized photograph of a river bordered by reeds and trees, with
+clouds reflected in the water. Vegetation and clouds retain fine detail,
+with little visible change after
+compression.](./reference/figures/jpg_example_compress.jpg)](https://dieghernan.github.io/resmush/reference/figures/jpg_example_compress.jpg)
 (b)
 
-Figure 1: Original image *(a)*, 178.7 KB, and optimized image *(b)*, 45
-KB (74.8% compression). Click to enlarge.
+Figure 1: Original image *(a)* (178.7 KB) and optimized image *(b)* (45
+KB), a 74.8% reduction in file size. Click to enlarge.
 
-Use the `qlty` argument to adjust the JPEG quality level. For best
-results, use values above `90`.
+Use the `qlty` argument to adjust the JPEG quality level. To preserve
+image detail, use values above `90`.
 
 ``` r
 
@@ -101,23 +104,25 @@ resmush_url(
   qlty = 3
 )
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 178.7 Kb total.
+#> ℹ Results: 1 URL, 178.7 Kb total.
 #> ✔ Optimized 1 URL: size is now 2.2 Kb (was 178.7 Kb). Saved 176.4 Kb (98.74%).
 #> Saved result in directory 'man/figures'.
 ```
 
-[![JPEG image with visible compression
-artifacts](reference/figures/jpg_example_compress_low.jpg)](https://dieghernan.github.io/resmush/reference/figures/jpg_example_compress_low.jpg)
+[![Heavily compressed photograph of a river bordered by reeds and trees,
+with clouds reflected in the water. Large pixel blocks obscure detail in
+the vegetation, clouds and
+reflections.](reference/figures/jpg_example_compress_low.jpg)](https://dieghernan.github.io/resmush/reference/figures/jpg_example_compress_low.jpg)
 
 Figure 2: Image with visible compression artifacts caused by high
 compression (`qlty = 3`).
 
-When results are available, all optimization functions invisibly return
-a data frame with one row per result and columns containing source and
-destination paths, formatted and raw file sizes, compression ratios and
-status notes. They return `NULL` otherwise. Successful API calls also
-write the optimized files to disk. The following example shows the
-result for a local image file:
+All optimization functions invisibly return a data frame with one row
+per result and columns containing source and destination paths,
+formatted file sizes, file sizes in bytes, compression ratios and status
+notes. They return `NULL` if no result is available. Successful API
+calls also write the optimized files to disk. The following example
+shows the result for a local image file:
 
 ``` r
 
@@ -134,7 +139,7 @@ tibble::as_tibble(summary[, -c(1, 2)])
 #> # A tibble: 1 × 6
 #>   src_size dest_size compress_ratio notes src_bytes dest_bytes
 #>   <chr>    <chr>     <chr>          <chr>     <dbl>      <dbl>
-#> 1 239.9 Kb 70.7 Kb   70.54%         OK       245618      72356
+#> 1 239.9 Kb 76.1 Kb   68.29%         OK       245618      77896
 ```
 
 ## Alternatives
@@ -152,7 +157,7 @@ Several other **R** packages provide image optimization tools:
     installed locally.
 - The [**tinieR**](https://jmablog.github.io/tinieR/) package provides
   an **R** interface to [**TinyPNG**](https://tinypng.com/).
-- The **tinyimg** package ([Xie 2026a](#ref-tinyimg)): Optimizes local
+- The **tinyimg** package ([Xie 2026a](#ref-tinyimg)) optimizes local
   PNG and JPEG files using **Rust** libraries. It supports lossless PNG
   optimization via **oxipng**, optional lossy PNG palette reduction and
   JPEG re-encoding via **mozjpeg**.
@@ -168,7 +173,7 @@ Several other **R** packages provide image optimization tools:
 | **tinieR** | No | No | Yes | Yes | 500 compressions per month (free tier) |
 | **tinyimg** | Yes | Yes (**Rust** toolchain) | No | No | None |
 | **optout** | No | Yes | No | No | None |
-| **resmush** | Yes | No | Yes | No | Personal use only. Files smaller than 5 MB. |
+| **resmush** | Yes | No | Yes | No | Free for personal use. Files smaller than 5 MB. |
 
 Table 1: Comparison of image optimization alternatives for **R**
 packages.
@@ -190,6 +195,14 @@ as GIF, BMP and TIFF. Packages such as **tinyimg** may be a better fit
 for fully local workflows focused on PNG and JPEG optimization and
 fine-grained control over compression settings.
 
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/resmush/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/resmush/CONTRIBUTING.html) before
+proposing changes.
+
 ## Citation
 
 Hernangómez D (2026). *resmush: Optimize and Compress Image Files with
@@ -205,7 +218,7 @@ A **BibTeX** entry for **LaTeX** users:
   doi = {10.32614/CRAN.package.resmush},
   author = {Diego Hernangómez},
   year = {2026},
-  version = {1.0.2.9000},
+  version = {1.0.3.9000},
   url = {https://dieghernan.github.io/resmush/},
   abstract = {Optimize and compress local and online image files with the reSmush.it API <https://resmush.it/api/>. Process individual files or entire directories. The API is free for personal use, accepts files smaller than 5 MB and supports PNG, JPEG, GIF, BMP and TIFF files.},
 }

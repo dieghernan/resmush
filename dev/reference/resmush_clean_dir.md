@@ -1,10 +1,10 @@
 # Remove output files from directories
 
-**Use with caution.** Remove files that match `suffix` from one or more
-directories. This function cleans output files created by
-[`resmush_file()`](https://dieghernan.github.io/resmush/dev/reference/resmush_file.md)
-or
-[`resmush_dir()`](https://dieghernan.github.io/resmush/dev/reference/resmush_dir.md).
+**Use with caution.** This function removes files whose names match
+`suffix` followed by a period anywhere in the name, even if
+[resmush](https://CRAN.R-project.org/package=resmush) did not create
+them. For example, the default pattern matches both
+`example_resmush.png` and `notes_resmush.txt.bak`.
 
 ## Usage
 
@@ -32,7 +32,7 @@ resmush_clean_dir(dir, suffix = "_resmush", recursive = FALSE)
 
 ## Value
 
-An [`base::invisible()`](https://rdrr.io/r/base/invisible.html) `NULL`.
+An invisibly returned [`NULL`](https://rdrr.io/r/base/NULL.html).
 Messages list the files selected for removal.
 
 ## See also
@@ -64,7 +64,7 @@ file.exists(tmp_png)
 
 # Run with the default suffix. This should not remove the file.
 resmush_clean_dir(tempdir())
-#> ℹ No files with suffix "_resmush" were found in /tmp/RtmpHNu3wI.
+#> ℹ No files with suffix "_resmush" were found in /tmp/Rtmp41gShX.
 
 file.exists(tmp_png)
 #> [1] TRUE
@@ -72,7 +72,7 @@ file.exists(tmp_png)
 # Use the matching suffix to remove the file.
 resmush_clean_dir(tempdir(), suffix = suffix)
 #> ℹ Removing 1 file:
-#> → /tmp/RtmpHNu3wI/example_would_be_removed.png
+#> → /tmp/Rtmp41gShX/example_would_be_removed.png
 
 file.exists(tmp_png)
 #> [1] FALSE

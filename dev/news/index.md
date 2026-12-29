@@ -2,11 +2,22 @@
 
 ## resmush (development version)
 
+- [`resmush_dir()`](https://dieghernan.github.io/resmush/dev/reference/resmush_dir.md),
+  [`resmush_file()`](https://dieghernan.github.io/resmush/dev/reference/resmush_file.md)
+  and
+  [`resmush_url()`](https://dieghernan.github.io/resmush/dev/reference/resmush_url.md)
+  now label the number of results in the summary and identify the source
+  image when a download fails.
+
+## resmush 1.0.3
+
+CRAN release: 2026-08-25
+
 - [`resmush_file()`](https://dieghernan.github.io/resmush/dev/reference/resmush_file.md)
   and
   [`resmush_url()`](https://dieghernan.github.io/resmush/dev/reference/resmush_url.md)
   now use stable, consistently punctuated API status notes and improve
-  reports for singular inputs and unknown file sizes.
+  reports for single inputs and unknown file sizes.
 
 ## resmush 1.0.2
 

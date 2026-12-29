@@ -36,8 +36,8 @@ resmush_url(
 - overwrite:
 
   Logical. Should existing files in `outfile` be overwritten? If
-  `FALSE`, existing paths are made unique with a numeric suffix, such as
-  `example_01.png`.
+  `FALSE`, the function tries a numeric suffix such as `example_01.png`.
+  See Details for the limit.
 
 - progress:
 
@@ -49,9 +49,9 @@ resmush_url(
 
 - qlty:
 
-  An integer between `0` and `100` indicating the JPEG quality level.
-  For best results, use values above `90`. This argument only affects
-  JPEG files.
+  An integer between `0` and `100` indicating the JPEG quality level. To
+  preserve image detail, use values above `90`. This argument only
+  affects JPEG files.
 
 - exif_preserve:
 
@@ -60,16 +60,22 @@ resmush_url(
 
 ## Value
 
-An invisibly returned data frame with one row per result and columns
-containing source and destination paths, formatted and raw file sizes,
-compression ratios and status notes. Returns `NULL` if no result is
-available. Successful API calls also write the optimized files to disk.
-If `report = TRUE`, a summary is displayed in the console.
+An invisibly returned [data
+frame](https://rdrr.io/r/base/data.frame.html) with one row per result
+and columns containing source and destination paths, formatted file
+sizes, file sizes in bytes, compression ratios and status notes. Returns
+[`NULL`](https://rdrr.io/r/base/NULL.html) if no result is available.
+Successful API calls also write the optimized files to disk. If the
+preliminary `HEAD` request for an optimized file returns an HTTP error,
+the function reports the failure and omits that input from the result.
+If `report = TRUE`, the function displays a summary in the console.
 
 ## Details
 
-If `outfile` contains duplicate paths, `resmush_url()` makes them unique
-with suffixes such as `_01` and `_02` unless `overwrite = TRUE`.
+If `overwrite = FALSE` and an output path already exists, the function
+tries suffixes from `_01` through `_200` before the file extension. If
+all 200 paths exist, it reuses the `_200` path and may overwrite that
+file.
 
 ## See also
 
@@ -91,21 +97,21 @@ base_url <- "https://raw.githubusercontent.com/dieghernan/resmush/main/inst/"
 png_url <- paste0(base_url, "/extimg/example.png")
 resmush_url(png_url)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 239.9 Kb total.
-#> ✔ Optimized 1 URL: size is now 70.7 Kb (was 239.9 Kb). Saved 169.2 Kb (70.54%).
-#> Saved result in directory /tmp/RtmpHNu3wI.
+#> ℹ Results: 1 URL, 239.9 Kb total.
+#> ✔ Optimized 1 URL: size is now 76.1 Kb (was 239.9 Kb). Saved 163.8 Kb (68.29%).
+#> Saved result in directory /tmp/Rtmp41gShX.
 
 # Optimize multiple URLs.
 jpg_url <- paste0(base_url, "/extimg/example.jpg")
 
 summary <- resmush_url(c(png_url, jpg_url))
 #> 🕐  reSmushing | ■■■■■■■■■■■■■■■■□□□□□□□□□□□□□□□   50% [1ms] | ETA:  0s (1/2 UR…
-#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [985ms] | ETA:  0s (2/2 …
+#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [930ms] | ETA:  0s (2/2 …
 #> 
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 2 URLs, 340.2 Kb total.
-#> ✔ Optimized 2 URLs: size is now 153.8 Kb (was 340.2 Kb). Saved 186.4 Kb (54.79%).
-#> Saved results in directory /tmp/RtmpHNu3wI.
+#> ℹ Results: 2 URLs, 340.2 Kb total.
+#> ✔ Optimized 2 URLs: size is now 159.1 Kb (was 340.2 Kb). Saved 181.2 Kb (53.24%).
+#> Saved results in directory /tmp/Rtmp41gShX.
 
 # Inspect the returned optimization summary.
 summary
@@ -113,10 +119,10 @@ summary
 #> 1 https://raw.githubusercontent.com/dieghernan/resmush/main/inst//extimg/example.png
 #> 2 https://raw.githubusercontent.com/dieghernan/resmush/main/inst//extimg/example.jpg
 #>                         dest_img src_size dest_size compress_ratio notes
-#> 1 /tmp/RtmpHNu3wI/example_01.png 239.9 Kb   70.7 Kb         70.54%    OK
-#> 2    /tmp/RtmpHNu3wI/example.jpg 100.4 Kb   83.2 Kb         17.15%    OK
+#> 1 /tmp/Rtmp41gShX/example_01.png 239.9 Kb   75.9 Kb         68.34%    OK
+#> 2    /tmp/Rtmp41gShX/example.jpg 100.4 Kb   83.2 Kb         17.15%    OK
 #>   src_bytes dest_bytes
-#> 1    245618      72356
+#> 1    245618      77752
 #> 2    102796      85164
 
 # Display the PNG output.
@@ -129,13 +135,13 @@ if (require("png", quietly = TRUE)) {
 # Adjust the JPEG quality level.
 resmush_url(jpg_url)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 100.4 Kb total.
+#> ℹ Results: 1 URL, 100.4 Kb total.
 #> ✔ Optimized 1 URL: size is now 83.2 Kb (was 100.4 Kb). Saved 17.2 Kb (17.15%).
-#> Saved result in directory /tmp/RtmpHNu3wI.
+#> Saved result in directory /tmp/Rtmp41gShX.
 resmush_url(jpg_url, qlty = 10)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
-#> ℹ Input: 1 URL, 100.4 Kb total.
+#> ℹ Results: 1 URL, 100.4 Kb total.
 #> ✔ Optimized 1 URL: size is now 6.4 Kb (was 100.4 Kb). Saved 94 Kb (93.61%).
-#> Saved result in directory /tmp/RtmpHNu3wI.
+#> Saved result in directory /tmp/Rtmp41gShX.
 # }
 ```
