@@ -96,7 +96,7 @@ resmush_file(tmp_png)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 file, 239.9 Kb total.
 #> ✔ Optimized 1 file: size is now 76.1 Kb (was 239.9 Kb). Saved 163.8 Kb (68.29%).
-#> Saved result in directory /tmp/Rtmp68NWWI.
+#> Saved result in directory /tmp/RtmpFbLZQZ.
 
 # Optimize multiple files.
 jpg_file <- system.file("extimg/example.jpg", package = "resmush")
@@ -108,23 +108,23 @@ file.copy(jpg_file, tmp_jpg, overwrite = TRUE)
 # Display a summary in the console.
 summary <- resmush_file(c(tmp_png, tmp_jpg))
 #> 🕐  reSmushing | ■■■■■■■■■■■■■■■■□□□□□□□□□□□□□□□   50% [1ms] | ETA:  0s (1/2 fi…
-#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [525ms] | ETA:  0s (2/2 …
+#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [1s] | ETA:  0s (2/2 fil…
 #> 
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 2 files, 340.2 Kb total.
-#> ✔ Optimized 2 files: size is now 159.2 Kb (was 340.2 Kb). Saved 181 Kb (53.20%).
-#> Saved results in directory /tmp/Rtmp68NWWI.
+#> ✔ Optimized 2 files: size is now 159.1 Kb (was 340.2 Kb). Saved 181.2 Kb (53.24%).
+#> Saved results in directory /tmp/RtmpFbLZQZ.
 
 # Inspect the returned optimization summary.
 summary
 #>                                src_img
-#> 1 /tmp/Rtmp68NWWI/file19f92f04511c.png
-#> 2 /tmp/Rtmp68NWWI/file19f94676f20c.jpg
+#> 1 /tmp/RtmpFbLZQZ/file1aa4274c19c5.png
+#> 2 /tmp/RtmpFbLZQZ/file1aa41d0dd8f3.jpg
 #>                                       dest_img src_size dest_size
-#> 1 /tmp/Rtmp68NWWI/file19f92f04511c_resmush.png 239.9 Kb   76.1 Kb
-#> 2 /tmp/Rtmp68NWWI/file19f94676f20c_resmush.jpg 100.4 Kb   83.2 Kb
+#> 1 /tmp/RtmpFbLZQZ/file1aa4274c19c5_resmush.png 239.9 Kb   75.9 Kb
+#> 2 /tmp/RtmpFbLZQZ/file1aa41d0dd8f3_resmush.jpg 100.4 Kb   83.2 Kb
 #>   compress_ratio notes src_bytes dest_bytes
-#> 1         68.29%    OK    245618      77896
+#> 1         68.34%    OK    245618      77752
 #> 2         17.15%    OK    102796      85164
 
 # Display the PNG output.
@@ -139,11 +139,11 @@ resmush_file(tmp_jpg)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 file, 100.4 Kb total.
 #> ✔ Optimized 1 file: size is now 83.2 Kb (was 100.4 Kb). Saved 17.2 Kb (17.15%).
-#> Saved result in directory /tmp/Rtmp68NWWI.
+#> Saved result in directory /tmp/RtmpFbLZQZ.
 resmush_file(tmp_jpg, qlty = 10)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 file, 100.4 Kb total.
 #> ✔ Optimized 1 file: size is now 6.4 Kb (was 100.4 Kb). Saved 94 Kb (93.61%).
-#> Saved result in directory /tmp/Rtmp68NWWI.
+#> Saved result in directory /tmp/RtmpFbLZQZ.
 # }
 ```
