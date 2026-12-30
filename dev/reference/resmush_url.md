@@ -99,19 +99,19 @@ resmush_url(png_url)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 URL, 239.9 Kb total.
 #> ✔ Optimized 1 URL: size is now 76.1 Kb (was 239.9 Kb). Saved 163.8 Kb (68.29%).
-#> Saved result in directory /tmp/Rtmp41gShX.
+#> Saved result in directory /tmp/RtmpsTTKgJ.
 
 # Optimize multiple URLs.
 jpg_url <- paste0(base_url, "/extimg/example.jpg")
 
 summary <- resmush_url(c(png_url, jpg_url))
 #> 🕐  reSmushing | ■■■■■■■■■■■■■■■■□□□□□□□□□□□□□□□   50% [1ms] | ETA:  0s (1/2 UR…
-#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [930ms] | ETA:  0s (2/2 …
+#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [870ms] | ETA:  0s (2/2 …
 #> 
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 2 URLs, 340.2 Kb total.
-#> ✔ Optimized 2 URLs: size is now 159.1 Kb (was 340.2 Kb). Saved 181.2 Kb (53.24%).
-#> Saved results in directory /tmp/Rtmp41gShX.
+#> ✔ Optimized 2 URLs: size is now 159.2 Kb (was 340.2 Kb). Saved 181 Kb (53.20%).
+#> Saved results in directory /tmp/RtmpsTTKgJ.
 
 # Inspect the returned optimization summary.
 summary
@@ -119,10 +119,10 @@ summary
 #> 1 https://raw.githubusercontent.com/dieghernan/resmush/main/inst//extimg/example.png
 #> 2 https://raw.githubusercontent.com/dieghernan/resmush/main/inst//extimg/example.jpg
 #>                         dest_img src_size dest_size compress_ratio notes
-#> 1 /tmp/Rtmp41gShX/example_01.png 239.9 Kb   75.9 Kb         68.34%    OK
-#> 2    /tmp/Rtmp41gShX/example.jpg 100.4 Kb   83.2 Kb         17.15%    OK
+#> 1 /tmp/RtmpsTTKgJ/example_01.png 239.9 Kb   76.1 Kb         68.29%    OK
+#> 2    /tmp/RtmpsTTKgJ/example.jpg 100.4 Kb   83.2 Kb         17.15%    OK
 #>   src_bytes dest_bytes
-#> 1    245618      77752
+#> 1    245618      77896
 #> 2    102796      85164
 
 # Display the PNG output.
@@ -137,11 +137,11 @@ resmush_url(jpg_url)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 URL, 100.4 Kb total.
 #> ✔ Optimized 1 URL: size is now 83.2 Kb (was 100.4 Kb). Saved 17.2 Kb (17.15%).
-#> Saved result in directory /tmp/Rtmp41gShX.
+#> Saved result in directory /tmp/RtmpsTTKgJ.
 resmush_url(jpg_url, qlty = 10)
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 1 URL, 100.4 Kb total.
 #> ✔ Optimized 1 URL: size is now 6.4 Kb (was 100.4 Kb). Saved 94 Kb (93.61%).
-#> Saved result in directory /tmp/Rtmp41gShX.
+#> Saved result in directory /tmp/RtmpsTTKgJ.
 # }
 ```

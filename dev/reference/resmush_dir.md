@@ -113,29 +113,29 @@ dest_folder <- file.path(tempdir(), "extimg")
 resmush_dir(dest_folder)
 #> ℹ Optimizing 2 files.
 #> 🕐  reSmushing | ■■■■■■■■■■■■■■■■□□□□□□□□□□□□□□□   50% [2ms] | ETA:  0s (1/2 fi…
-#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [1.5s] | ETA:  0s (2/2 f…
+#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [1.4s] | ETA:  0s (2/2 f…
 #> 
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 2 files, 340.2 Kb total.
 #> ✔ Optimized 2 files: size is now 159.2 Kb (was 340.2 Kb). Saved 181 Kb (53.20%).
-#> Saved results in directory /tmp/Rtmp41gShX/extimg.
+#> Saved results in directory /tmp/RtmpsTTKgJ/extimg.
 resmush_clean_dir(dest_folder)
 #> ℹ Removing 2 files:
-#> → /tmp/Rtmp41gShX/extimg/example_resmush.jpg
-#> → /tmp/Rtmp41gShX/extimg/example_resmush.png
+#> → /tmp/RtmpsTTKgJ/extimg/example_resmush.jpg
+#> → /tmp/RtmpsTTKgJ/extimg/example_resmush.png
 
 # Optimize files recursively.
 summary <- resmush_dir(dest_folder, recursive = TRUE)
 #> ℹ Optimizing 5 files.
-#> 🕐  reSmushing | ■■■■■■■□□□□□□□□□□□□□□□□□□□□□□□□   20% [1ms] | ETA:  0s (1/5 fi…
+#> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■□□□□□□□□□□□□   60% [1.4s] | ETA:  1s (3/5 f…
 #> 🕐  reSmushing | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% [2.5s] | ETA:  0s (5/5 f…
 #> 
 #> ══ resmush summary ═════════════════════════════════════════════════════════════
 #> ℹ Results: 5 files, 401.7 Kb total.
-#> ✔ Optimized 5 files: size is now 179.6 Kb (was 401.7 Kb). Saved 222.1 Kb (55.30%).
-#> Saved results in directories /tmp/Rtmp41gShX/extimg,
-#> /tmp/Rtmp41gShX/extimg/top1/nested, /tmp/Rtmp41gShX/extimg/top1, and
-#> /tmp/Rtmp41gShX/extimg/top2.
+#> ✔ Optimized 5 files: size is now 179.6 Kb (was 401.7 Kb). Saved 222.1 Kb (55.28%).
+#> Saved results in directories /tmp/RtmpsTTKgJ/extimg,
+#> /tmp/RtmpsTTKgJ/extimg/top1/nested, /tmp/RtmpsTTKgJ/extimg/top1, and
+#> /tmp/RtmpsTTKgJ/extimg/top2.
 
 # Inspect the returned optimization summary.
 summary[, -c(1, 2)]
@@ -143,7 +143,7 @@ summary[, -c(1, 2)]
 #> 1 100.4 Kb   83.2 Kb         17.15%    OK    102796      85164
 #> 2 239.9 Kb   76.1 Kb         68.29%    OK    245618      77896
 #> 3  17.8 Kb      6 Kb         66.48%    OK     18214       6105
-#> 4  25.9 Kb    8.4 Kb         67.53%    OK     26499       8605
+#> 4  25.9 Kb    8.5 Kb         67.20%    OK     26499       8691
 #> 5  17.8 Kb      6 Kb         66.48%    OK     18214       6105
 
 # Display the PNG output.
